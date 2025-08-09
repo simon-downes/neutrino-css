@@ -1,0 +1,21 @@
+
+// core variables that focus on structure, sizr and spacing
+
+:root {
+
+  --nv-container-width: 1200px;
+
+  --nv-emoji-fonts: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --nv-font-primary: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu", "Cantarell", "Noto Sans", sans-serif, var(--nv-emoji-fonts);
+  --nv-font-secondary: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu", "Cantarell", "Noto Sans", sans-serif, var(--nv-emoji-fonts);
+  --nv-font-code: "Menlo", "Consolas", "Roboto Mono", "Ubuntu Monospace", "Noto Mono", "Oxygen Mono", "Liberation Mono", monospace, var(--nv-emoji-fonts);
+
+  --nv-font-size: 18px;
+  --nv-font-weight: 400;
+
+  --nv-line-height: 1.5;
+
+  --nv-spacing: 1rem;
+
+}
