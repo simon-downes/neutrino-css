@@ -1,3 +1,69 @@
+@use "sass:map";
+
+@use "../settings" as *;
+
+// -----------------------------------------------------------------------------
+// Core Styling
+// -----------------------------------------------------------------------------
+
+// 1. Add border box sizing in all browsers (opinionated)
+// 2. Backgrounds do not repeat by default (opinionated)
+*,
+*::before,
+*::after {
+  box-sizing: border-box; // 1
+  background-repeat: no-repeat; // 2
+}
+
+// 1. Add text decoration inheritance in all browsers (opinionated)
+// 2. Add vertical alignment inheritance in all browsers (opinionated)
+::before,
+::after {
+  text-decoration: inherit; // 1
+  vertical-align: inherit; // 2
+}
+
+// 1. Change the line height in all browsers (opinionated)
+// 2. Breaks words to prevent overflow in all browsers (opinionated)
+// 3. Use a 4-space tab width in all browsers (opinionated)
+// 4. Remove the grey highlight on links in iOS (opinionated)
+// 5. Prevent adjustments of font size after orientation changes in iOS
+:where(:root) {
+  font-family: var(--nv-font-family);
+  font-size: var(--nv-font-size);
+  font-weight: var(--nv-font-weight);
+  line-height: var(--nv-line-height); // 1
+
+  background-color: var(--nv-background-color);
+  color: var(--nv-color);
+
+  overflow-wrap: break-word; // 2
+  tab-size: 4; // 3
+  -webkit-tap-highlight-color: transparent; // 4
+  -webkit-text-size-adjust: 100%; // 5
+  text-size-adjust: 100%; // 5
+}
+
+// 1. Remove the margin in all browsers (opinionated)
+body {
+  width: 100%;
+  margin: 0; // 1
+
+  > header,
+  > main,
+  > footer {
+    padding: var(--nv-spacing) 0;
+  }
+
+}
+
+section {
+  margin-bottom: var(--nv-spacing-vertical);
+}
+
+// -----------------------------------------------------------------------------
+// Container
+// -----------------------------------------------------------------------------
 
 .container {
   max-width: var(--nv-container-width);
@@ -5,4 +71,51 @@
   margin-left: auto;
   padding-right: var(--nv-spacing);
   padding-left: var(--nv-spacing);
+}
+
+// -----------------------------------------------------------------------------
+// Grid
+// -----------------------------------------------------------------------------
+
+
+.grid {
+  grid-column-gap: var(--nv-spacing);
+  grid-row-gap: var(--nv-spacing);
+  display: grid;
+  grid-template-columns: 1fr;
+  // margin: 0;
+
+  // equal width columns on screens > 768px
+  @media (min-width: map.get(map.get($breakpoints, "md"), "breakpoint")) {
+    grid-template-columns: repeat(auto-fit, minmax(0%, 1fr));
+  }
+
+  & > * {
+    min-width: 0; // HACK for childs in overflow
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Figures
+// -----------------------------------------------------------------------------
+
+figure {
+  display: block;
+  margin: 0;
+  padding: 0;
+
+  figcaption {
+    padding: var(--nv-padding-vertical) 0;
+    color: var(--nv-muted-color);
+    font-style: italic;
+  }
+}
+
+
+progress {
+  display: inline-block;
+  width: 100%;
+  &:indeterminate {
+    animation: progress-indeterminate 5s linear infinite;
+  }
 }

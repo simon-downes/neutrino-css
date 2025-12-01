@@ -1,0 +1,74 @@
+
+// reboot based on :
+// - normalize.css v8.0.1 | mit license | github.com/necolas/normalize.css
+// - sanitize.css v13.0.0 | cc0 1.0 universal | github.com/csstools/sanitize.css
+// ––––––––––––––––––––
+
+// 1. add the correct display in edge 18- and ie
+// 2. add the correct vertical alignment in chrome, edge, and firefox
+progress {
+  display: inline-block; // 1
+  vertical-align: baseline; // 2
+}
+
+progress {
+
+  display: inline-block;
+  appearance: none;
+  width: 100%;
+  height: 0.75rem;
+  margin-bottom: calc(var(--nv-spacing) * 0.5);
+  overflow: hidden;
+
+  // remove firefox and opera border
+  border: 0;
+  border-radius: 1rem;
+  background-color: var(--nv-border-color);
+
+  &::-webkit-progress-bar {
+    border-radius: 1rem;
+    background: none;
+  }
+
+  &[value]::-webkit-progress-value {
+    background-color: var(--nv-primary);
+      transition: inline-size var(--nv-transition);
+  }
+
+  &::-moz-progress-bar {
+    background-color: var(--nv-primary);
+  }
+
+  // indeterminate state
+  &:indeterminate {
+    background: var(--nv-border-color)
+      linear-gradient(
+        to right,
+        var(--nv-primary) 30%,
+        var(--nv-border-color) 30%
+      )
+      top left / 150% 150% no-repeat;
+    animation: progress-indeterminate 3s linear infinite;
+
+    &[value]::-webkit-progress-value {
+      background-color: transparent;
+    }
+
+    &::-moz-progress-bar {
+      background-color: transparent;
+    }
+  }
+
+  @keyframes progress-indeterminate {
+    0% {
+      background-position: 0% 0;
+    }
+
+    50% {
+      background-position: -110% 0;
+    }
+    100% {
+      background-position: 0% 0;
+    }
+  }
+}

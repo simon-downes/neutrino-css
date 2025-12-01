@@ -1,15 +1,17 @@
 
-// core variables that focus on structure, sizr and spacing
+@use "sass:color";
 
+@use "colours" as *;
+
+// core variables that focus on structure, size and spacing
 :root {
 
   --nv-container-width: 1200px;
 
-  --nv-emoji-fonts: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --nv-font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  --nv-font-primary: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu", "Cantarell", "Noto Sans", sans-serif, var(--nv-emoji-fonts);
-  --nv-font-secondary: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu", "Cantarell", "Noto Sans", sans-serif, var(--nv-emoji-fonts);
-  --nv-font-code: "Menlo", "Consolas", "Roboto Mono", "Ubuntu Monospace", "Noto Mono", "Oxygen Mono", "Liberation Mono", monospace, var(--nv-emoji-fonts);
+  --nv-font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu", "Cantarell", "Noto Sans", sans-serif, var(--nv-font-emoji);
+  --nv-font-code: "Menlo", "Consolas", "Roboto Mono", "Ubuntu Monospace", "Noto Mono", "Oxygen Mono", "Liberation Mono", monospace, var(--nv-font-emoji);
 
   --nv-font-size: 18px;
   --nv-font-weight: 400;
@@ -17,5 +19,73 @@
   --nv-line-height: 1.5;
 
   --nv-spacing: 1rem;
+
+  --nv-spacing-vertical: var(--nv-spacing);
+  --nv-spacing-horizontal: var(--nv-spacing);
+
+  --nv-padding-vertical: calc(var(--nv-spacing-vertical) / 2);
+  --nv-padding-horizontal: var(--nv-spacing-horizontal);
+
+  --nv-border-radius: 0.25rem;
+  --nv-transition: 0.2s ease-in-out;
+  --nv-nav-breadcrumb-divider: "/";
+
+  // icons
+  --nv-icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb(#fff)}' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  --nv-icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb(#fff)}' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E");
+  --nv-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($zinc-400)}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --nv-icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($zinc-400)}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E");
+  --nv-icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($zinc-400)}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpolyline points='12 6 12 12 16 14'%3E%3C/polyline%3E%3C/svg%3E");
+  --nv-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($zinc-400)}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+  --nv-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($zinc-400)}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E");
+
+  // Loading icon (animated)
+  // Inspired by https://codepen.io/aleksander351/pen/KzgKPo
+  --nv-icon-loading: url("data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='#{to-rgb($zinc-400)}' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
+
+}
+
+
+// variables that focus on colors, borders and box shadows
+:root {
+
+  --nv-background-color: #fff;
+  --nv-text-color: #{$grey-900};
+  --nv-muted-color: #{$slate-600};
+
+  --nv-primary: #{$azure};
+  --nv-primary-hover: #{$azure-700};
+  --nv-primary-focus: #{rgba($azure-600, 0.125)};
+  --nv-primary-highlight: #{rgba($azure-400, 0.25)};
+  --nv-primary-inverse: #fff;
+
+  --nv-secondary: #{$slate-550};;
+  --nv-secondary-hover: #{$slate-700};
+  --nv-secondary-focus:  #{rgba($slate-550, 0.25)};
+  --nv-secondary-inverse: #fff;
+
+  --nv-border-color: #{$slate-200};
+  --nv-muted-border-color: #{color.mix($slate-100, $slate-50)};
+
+  --nv-table-background-color: #{rgba($zinc-500, 0.1)};
+  --nv-form-background-color: #{rgba($slate-400, 0.05)};
+
+  --nv-text-selection-color: var(--nv-primary-highlight);
+
+  --nv-mark-background-color: #fde7c0;
+  --nv-mark-color: #{$zinc-950};
+
+  --nv-ins-color: #{$green-700};
+  --nv-del-color: #{$red-800};
+
+  --nv-kbd-background-color: #{$grey-900};
+  --nv-kbd-color: #fff;
+
+  --nv-code-background-color: #eed;
+  --nv-code-color: var(--nv-muted-color);
+  // --nv-code-tag-color: #{hsl(330, 40%, 50%)};
+  // --nv-code-property-color: #{hsl(185, 40%, 40%)};
+  // --nv-code-value-color: #{hsl(40, 20%, 50%)};
+  // --nv-code-comment-color: #{$grey-300};
 
 }

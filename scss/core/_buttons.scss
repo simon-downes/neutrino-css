@@ -1,0 +1,123 @@
+
+// Reboot based on :
+// - normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css
+// - sanitize.css v13.0.0 | CC0 1.0 Universal | github.com/csstools/sanitize.css
+// ––––––––––––––––––––
+
+// 1. Change the font styles in all browsers
+// 2. Remove the margin on controls in Safari
+// 3. Show the overflow in Edge
+button {
+    margin: 0; // 2
+    overflow: visible; // 3
+    font-family: inherit; // 1
+    text-transform: none; // 1
+}
+
+// Correct the inability to style buttons in iOS and Safari
+button,
+[type="submit"],
+[type="reset"],
+[type="button"] {
+  -webkit-appearance: button;
+}
+
+button,
+.button,
+[type="submit"],
+[type="reset"],
+[type="button"],
+[type="file"]::file-selector-button,
+[role="button"] {
+
+  border-radius: var(--nv-border-radius);
+  border: 1px solid var(--nv-border-color);
+  padding: calc(var(--nv-spacing-vertical) / 2) var(--nv-spacing-horizontal);
+
+  margin-bottom: var(--nv-spacing-vertical);
+
+  color: var(--text-color);
+  background: #e9e9ed;
+
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+
+  transition:
+    background-color var(--nv-transition),
+    border-color var(--nv-transition),
+    color var(--nv-transition);
+
+
+  &:is(:hover, :active, :focus) {
+    background-color: #d1d1d7;
+    border-color:  #d1d1d7;
+  }
+
+  &:is(:focus) {
+    outline: 2px solid var(--nv-primary-highlight);
+  }
+
+}
+
+
+[type="submit"],
+:is(button, .button, [type="button"], [role="button"]).primary {
+
+  background-color: var(--nv-primary);
+  border-color: var(--nv-primary);
+  color: var(--nv-primary-inverse);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-primary-hover);
+    border-color: var(--nv-primary-hover);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).primary.outline {
+
+  background-color: var(--nv-primary-inverse);
+  color: var(--nv-primary);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-primary-focus);
+    color: var(--nv-primary-hover);
+  }
+
+}
+
+[type="reset"],
+[type="file"]::file-selector-button,
+:is(button, .button, [type="button"], [role="button"]).secondary {
+
+  background-color: var(--nv-secondary);
+  border-color: var(--nv-secondary);
+  color: var(--nv-secondary-inverse);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-secondary-hover);
+    border-color: var(--nv-secondary-hover);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).secondary.outline {
+
+  background-color: var(--nv-secondary-inverse);
+  color: var(--nv-secondary);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-secondary-focus);
+    color: var(--nv-secondary-hover);
+  }
+
+}
+
+// disabled buttons
+:where(button, .button, [type="submit"], [type="reset"], [type="button"], [role="button"])[disabled],
+:where(fieldset[disabled]) :is(button, [type="submit"], [type="button"], [type="reset"], [role="button"]) {
+  opacity: 0.5;
+  pointer-events: none;
+}

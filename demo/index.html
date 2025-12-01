@@ -1,168 +1,733 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neutrino CSS Framework - Typography Demo</title>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Demo • Neutrino CSS</title>
+    <meta name="description" content="A pure HTML example, without dependencies.">
+
     <link rel="stylesheet" href="css/neutrino.css">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <h1>Neutrino CSS Framework</h1>
-            <p>A lightweight CSS framework inspired by Pico CSS with Azure color scheme</p>
-        </header>
+  </head>
 
-        <main>
-            <!-- Headings -->
-            <section>
-                <h2>Headings</h2>
-                <h1>Heading 1</h1>
-                <h2>Heading 2</h2>
-                <h3>Heading 3</h3>
-                <h4>Heading 4</h4>
-                <h5>Heading 5</h5>
-                <h6>Heading 6</h6>
-            </section>
+  <body>
+    <!-- Header -->
+    <header class="container">
+      <hgroup>
+        <h1>Neutrino</h1>
+        <p>A pure HTML example, without dependencies.</p>
+      </hgroup>
+      <nav>
+        <ul>
+          <li><strong>Acme Corp</strong></li>
+        </ul>
+        <ul>
+          <li><strong>Middle</strong></li>
+        </ul>
+        <ul>
+          <li><strong>Acme Corp</strong></li>
+        </ul>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Products</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <ul>
+          <li>
+            <details class="dropdown">
+              <summary role="button" class="secondary">Theme</summary>
+              <ul>
+                <li><a href="#" data-theme-switcher="auto">Auto</a></li>
+                <li><a href="#" data-theme-switcher="light">Light</a></li>
+                <li><a href="#" data-theme-switcher="dark">Dark</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <nav class="breadcrumbs">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Section</a></li>
+          <li><a href="#">Page</a></li>
+          <li>Target</li>
+        </ul>
+      </nav>
+    </header>
+    <!-- ./ Header -->
 
-            <!-- Paragraphs and Text -->
-            <section>
-                <h2>Paragraphs & Text Elements</h2>
-                <p>This is a regular paragraph with some <strong>bold text</strong> and <em>italic text</em>.
-                You can also use <mark>highlighted text</mark> and <small>small text</small> for various purposes.</p>
+    <!-- Main -->
+    <main class="container">
+      <!-- Preview -->
+      <section id="preview">
+        <p>Lorem ipsum</p>
+        <h2>Preview</h2>
+        <p>
+          Sed ultricies dolor non ante vulputate hendrerit. Vivamus sit amet suscipit sapien. Nulla
+          iaculis eros a elit pharetra egestas.
+        </p>
+        <form>
+          <div class="grid">
+            <input
+              type="text"
+              name="firstname"
+              placeholder="First name"
+              aria-label="First name"
+              required
+            >
+            <input
+              type="email"
+              name="email"
+              placeholder="Email address"
+              aria-label="Email address"
+              autocomplete="email"
+              required
+            >
+            <button type="submit">Subscribe</button>
+          </div>
+          <fieldset>
+            <label for="terms">
+              <input type="checkbox" role="switch" id="terms" name="terms">
+              I agree to the
+              <a href="#" onclick="event.preventDefault()">Privacy Policy</a>
+            </label>
+          </fieldset>
+        </form>
+        <aside>
+          <nav>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Products</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </section>
+      <!-- ./ Preview -->
 
-                <p>Here's another paragraph with <code>inline code</code> and a <a href="#">link example</a>.
-                You might also need <del>deleted text</del> and <ins>inserted text</ins> for document revisions.</p>
+      <!-- Typography-->
+      <section id="typography">
+        <h2>Typography</h2>
+        <p>
+          Aliquam lobortis vitae nibh nec rhoncus. Morbi mattis neque eget efficitur feugiat.
+          Vivamus porta nunc a erat mattis, mattis feugiat turpis pretium. Quisque sed tristique
+          felis.
+        </p>
 
-                <p><kbd>Ctrl</kbd> + <kbd>C</kbd> represents keyboard input, while <var>x</var> = <var>y</var> + 2 shows variables.</p>
-            </section>
+        <address>
+          <a href="mailto:nope@example.com">nope@example.com</a><br>
+          +44 1234567890<br>
+          My House, 123 London Road, London, UK<br>
+        </address>
 
-            <!-- Blockquotes -->
-            <section>
-                <h2>Blockquotes</h2>
-                <blockquote>
-                    <p>Design is not just what it looks like and feels like. Design is how it works.</p>
-                    <footer>— Steve Jobs</footer>
-                </blockquote>
+        <hr>
 
-                <blockquote>
-                    <p>The best way to predict the future is to create it.</p>
-                    <footer>— Peter Drucker</footer>
-                </blockquote>
-            </section>
+        <!-- Blockquote-->
+        <blockquote>
+          "Maecenas vehicula metus tellus, vitae congue turpis hendrerit non. Nam at dui sit amet
+          ipsum cursus ornare."
+          <cite>- Phasellus eget lacinia</cite>
+        </blockquote>
 
-            <!-- Lists -->
-            <section>
-                <h2>Lists</h2>
+        <hr>
 
-                <h3>Unordered List</h3>
-                <ul>
-                    <li>First item</li>
-                    <li>Second item with a longer description that might wrap to multiple lines</li>
-                    <li>Third item
-                        <ul>
-                            <li>Nested item one</li>
-                            <li>Nested item two</li>
-                        </ul>
-                    </li>
-                    <li>Fourth item</li>
-                </ul>
+        <!-- Lists-->
+        <h3>Lists</h3>
+        <ul>
+          <li>Aliquam lobortis lacus eu libero ornare facilisis.<br>Lorem ipsum blah</li>
+          <li>Nam et magna at libero scelerisque egestas.</li>
+          <li>Suspendisse id nisl ut leo finibus vehicula quis eu ex.
+            <ol>
+              <li>Integer bibendum malesuada libero vel eleifend.</li>
+              <li>Fusce iaculis turpis ipsum, at efficitur sem scelerisque vel.</li>
+              <li>Aliquam auctor diam ut purus cursus fringilla.</li>
+            </ol>
+          </li>
+          <li>Proin ultricies turpis et volutpat vehicula.</li>
+        </ul>
 
-                <h3>Ordered List</h3>
-                <ol>
-                    <li>First step</li>
-                    <li>Second step</li>
-                    <li>Third step with substeps
-                        <ol>
-                            <li>Substep A</li>
-                            <li>Substep B</li>
-                        </ol>
-                    </li>
-                    <li>Final step</li>
-                </ol>
 
-                <h3>Description List</h3>
-                <dl>
-                    <dt>HTML</dt>
-                    <dd>HyperText Markup Language - the standard markup language for web pages</dd>
+        <!-- Inline text elements-->
+        <h3>Inline text elements <mark>test</mark></h3>
+        <div class="grid">
+          <p><a href="#" onclick="event.preventDefault()">Primary link</a></p>
+          <p>
+            <a href="#" class="secondary" onclick="event.preventDefault()">Secondary link</a>
+          </p>
+          <p>
+            <a href="#" class="contrast" onclick="event.preventDefault()">Contrast link</a>
+          </p>
+        </div>
+        <div class="grid">
+          <p><strong>Bold</strong></p>
+          <p><em>Italic</em></p>
+          <p><u>Underline</u></p>
+        </div>
+        <div class="grid">
+          <p><del>Deleted</del></p>
+          <p><ins>Inserted</ins></p>
+          <p><s>Strikethrough</s></p>
+        </div>
+        <div class="grid">
+          <p><small>Small </small></p>
+          <p>Text <sub>Sub</sub></p>
+          <p>Text <sup>Sup</sup></p>
+        </div>
+        <div class="grid">
+          <p>
+            <abbr title="Abbreviation" data-tooltip="Abbreviation">Abbr.</abbr>
+          </p>
+          <p><kbd>Ctrl + S</kbd></p>
+          <p><mark>Highlighted</mark></p>
+        </div>
 
-                    <dt>CSS</dt>
-                    <dd>Cascading Style Sheets - describes how HTML elements are displayed</dd>
+        <!-- Headings-->
+        <h3>Heading 3 <code>test</code></h3>
+        <p>
+          Integer bibendum malesuada libero vel eleifend. Fusce iaculis turpis ipsum, at efficitur
+          sem scelerisque vel. Aliquam auctor diam ut purus cursus fringilla. Class aptent taciti
+          sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+        </p>
+        <h4>Heading 4 <kbd>test</kbd></h4>
+        <p>
+          Cras fermentum velit vitae auctor aliquet. Nunc non congue urna, at blandit nibh. Donec ac
+          fermentum felis. Vivamus tincidunt arcu ut lacus hendrerit, eget mattis dui finibus.
+        </p>
+        <h5>Heading 5</h5>
+        <p>
+          Donec nec egestas nulla. Sed varius placerat felis eu suscipit. Mauris maximus ante in
+          consequat luctus. Morbi euismod sagittis efficitur. Aenean non eros orci. Vivamus ut diam
+          sem.
+        </p>
+        <h6>Heading 6</h6>
+        <p>
+          Ut sed quam non mauris placerat consequat vitae id risus. Vestibulum tincidunt nulla ut
+          tortor posuere, vitae malesuada tortor molestie. Sed nec interdum dolor. Vestibulum id
+          auctor nisi, a efficitur sem. Aliquam sollicitudin efficitur turpis, sollicitudin
+          hendrerit ligula semper id. Nunc risus felis, egestas eu tristique eget, convallis in
+          velit.
+        </p>
 
-                    <dt>JavaScript</dt>
-                    <dd>A programming language that enables interactive web pages</dd>
-                </dl>
-            </section>
+        <!-- Medias-->
+        <figure>
+          <img
+            src="https://images.unsplash.com/photo-1543466835-00a7907e9de1"
+            alt="Minimal landscape"
+          >
+          <figcaption>
+            Image from
+            <a href="https://unsplash.com/photos/dogs-face-2l0CWTpcChI" target="_blank">unsplash.com</a>
+          </figcaption>
+        </figure>
+<pre>
 
-            <!-- Code Blocks -->
-            <section>
-                <h2>Code Blocks</h2>
-                <h3>Inline Code</h3>
-                <p>Use the <code>console.log()</code> function to output messages to the browser console.</p>
+Hello world! This is a code block.
 
-                <h3>Code Block</h3>
-                <pre><code>function greetUser(name) {
-    if (name) {
-        console.log(`Hello, ${name}!`);
-    } else {
-        console.log('Hello, World!');
-    }
-}
 
-greetUser('Developer');</code></pre>
-            </section>
+Missing some lines.
 
-            <!-- Horizontal Rules -->
-            <section>
-                <h2>Horizontal Rules</h2>
-                <p>Horizontal rules can be used to separate content sections:</p>
-                <hr>
-                <p>Content after the horizontal rule.</p>
-            </section>
+</pre>
 
-            <!-- Address and Contact Info -->
-            <section>
-                <h2>Address & Contact</h2>
-                <address>
-                    <strong>Neutrino CSS Framework</strong><br>
-                    123 Web Development Street<br>
-                    Frontend City, FC 12345<br>
-                    <a href="mailto:hello@neutrino.css">hello@neutrino.css</a>
-                </address>
-            </section>
+        <pre class=" language-html"><code class=" language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>flex two four-500 six-800 demo<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>1<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>full half-500 third-800<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>3<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>5<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>6<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>7<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>8<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>9<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+          <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>off-half off-fourth-500 off-sixth-800<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">&gt;</span></span>10<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+        gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg</code></pre>
 
-            <!-- Abbreviations -->
-            <section>
-                <h2>Abbreviations</h2>
-                <p>The <abbr title="World Wide Web Consortium">W3C</abbr> defines web standards.
-                <abbr title="HyperText Markup Language">HTML</abbr> and <abbr title="Cascading Style Sheets">CSS</abbr>
-                are fundamental technologies for web development.</p>
-            </section>
+      </section>
+      <!-- ./ Typography-->
 
-            <!-- Text Formatting Showcase -->
-            <section>
-                <h2>Text Formatting Showcase</h2>
-                <p>This paragraph demonstrates various text formatting options:</p>
-                <ul>
-                    <li><strong>Strong importance</strong> - bold text</li>
-                    <li><em>Emphasis</em> - italic text</li>
-                    <li><mark>Highlighted text</mark> - marked content</li>
-                    <li><small>Fine print</small> - smaller text</li>
-                    <li><del>Deleted content</del> - struck through</li>
-                    <li><ins>Inserted content</ins> - underlined addition</li>
-                    <li><sub>Subscript</sub> and <sup>Superscript</sup></li>
-                    <li><code>Code snippet</code> - monospace font</li>
-                    <li><samp>Sample output</samp> - computer output</li>
-                    <li><kbd>Keyboard input</kbd> - user input</li>
-                    <li><var>Variable</var> - mathematical variable</li>
-                </ul>
-            </section>
-        </main>
+      <!-- Buttons-->
+      <section id="buttons">
+        <h2>Buttons</h2>
+        <div class="grid">
+          <button class="primary">Primary</button>
+          <button class="secondary">Secondary</button>
+          <button>Default</button>
+        </div>
+        <div class="grid">
+          <button class="outline primary">Primary outline</button>
+          <button class="outline secondary">Secondary outline</button>
+          <button class="outline">Default outline</button>
+        </div>
+        <div class="grid">
+          <button class="primary" disabled>Primary disabled</button>
+          <button class="secondary" disabled>Secondary disabled</button>
+          <button disabled>Default disabled</button>
+        </div>
+        <div class="grid">
+          <a class="button primary">Primary</a>
+          <a class="button secondary">Secondary</a>
+          <a class="button">Default</a>
+        </div>
+      </section>
+      <!-- ./ Buttons -->
 
+      <!-- Form elements-->
+      <section id="form">
+        <form>
+          <h2>Form elements</h2>
+
+          <!-- Search -->
+          <label for="search">Search</label>
+          <input type="search" id="search" name="search" placeholder="Search">
+
+          <!-- Text -->
+          <label for="text">Text</label>
+          <input type="text" id="text" name="text" placeholder="Text">
+          <small>Curabitur consequat lacus at lacus porta finibus.</small>
+
+          <!-- Select -->
+          <label for="select">Select</label>
+          <select id="select" name="select" required>
+            <option value="" selected>Select…</option>
+            <option>Option 1</option>
+            <option disabled>Option 2</option>
+            <option>Option 3</option>
+          </select>
+
+          <label for="select-2">Select</label>
+          <select id="select-2" name="select-2" required size="4">
+            <option value="" selected>Select…</option>
+            <option>Option 1</option>
+            <option disabled>Option 2</option>
+            <option>Option 3</option>
+          </select>
+
+          <label for="select-2">Select</label>
+          <select id="select-2" name="select-2" required size="4" multiple>
+            <option value="" selected>Select…</option>
+            <option>Option 1</option>
+            <option disabled>Option 2</option>
+            <option>Option 3</option>
+          </select>
+
+          <!-- File browser -->
+          <label for="file"
+            >File browser
+            <input type="file" id="file" name="file">
+          </label>
+
+          <!-- Range slider control -->
+          <label for="range"
+            >Range slider
+            <input type="range" min="0" max="100" value="50" id="range" name="range">
+          </label>
+
+          <!-- States -->
+          <div class="grid">
+            <label for="valid">
+              Valid
+              <input type="text" id="valid" name="valid" placeholder="Valid" aria-invalid="false">
+            </label>
+            <label for="invalid">
+              Invalid
+              <input
+                type="text"
+                id="invalid"
+                name="invalid"
+                placeholder="Invalid"
+                aria-invalid="true"
+              >
+              <small>Error</small>
+            </label>
+            <label for="disabled">
+              Disabled
+              <input type="text" id="disabled" name="disabled" placeholder="Disabled" disabled>
+            </label>
+          </div>
+
+          <div class="grid">
+            <!-- Date-->
+            <label for="date"
+              >Date
+              <input type="date" id="date" name="date">
+            </label>
+
+            <!-- Time-->
+            <label for="time"
+              >Time
+              <input type="time" id="time" name="time">
+            </label>
+
+            <!-- Color-->
+            <label for="color"
+              >Color
+              <input type="color" id="color" name="color" value="#0eaaaa">
+            </label>
+          </div>
+
+          <div class="grid">
+            <!-- Checkboxes -->
+            <fieldset>
+              <legend><strong>Checkboxes</strong></legend>
+              <label for="checkbox-1">
+                <input type="checkbox" id="checkbox-1" name="checkbox-1" checked>
+                Checkbox
+              </label>
+              <label for="checkbox-2">
+                <input type="checkbox" id="checkbox-2" name="checkbox-2">
+                Checkbox
+              </label>
+              <label for="checkbox-2">
+                <input type="checkbox" id="checkbox-2" name="checkbox-2" disabled>
+                Checkbox
+              </label>
+            </fieldset>
+
+            <!-- Radio buttons -->
+            <fieldset>
+              <legend><strong>Radio buttons</strong></legend>
+              <label for="radio-1">
+                <input type="radio" id="radio-1" name="radio" value="radio-1" checked>
+                Radio button
+              </label>
+              <label for="radio-2">
+                <input type="radio" id="radio-2" name="radio" value="radio-2">
+                Radio button
+              </label>
+              <label for="radio-2">
+                <input type="radio" id="radio-2" name="radio" value="radio-2" disabled>
+                Radio button
+              </label>
+            </fieldset>
+
+            <!-- Switch -->
+            <fieldset>
+              <legend><strong>Switches</strong></legend>
+              <label for="switch-1">
+                <input type="checkbox" id="switch-1" name="switch-1" role="switch" checked>
+                Switch
+              </label>
+              <label for="switch-2">
+                <input type="checkbox" id="switch-2" name="switch-2" role="switch">
+                Switch
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- Buttons -->
+          <input type="reset" value="Reset" onclick="event.preventDefault()">
+          <input type="submit" value="Submit" onclick="event.preventDefault()">
+        </form>
+      </section>
+      <!-- ./ Form elements-->
+
+      <!-- Tables -->
+      <section id="tables">
+        <h2>Tables</h2>
+        <strong>Full Regular</strong>
+        <div class="overflow-auto">
+          <table>
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>2</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>3</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+            </tbody>
+             <tfoot>
+              <tr>
+                <th>3</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+            </tfoot>
+          </table>
+          <strong>Full Striped</strong>
+          <table class="striped">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>2</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>3</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+            </tbody>
+          </table>
+          <strong>Simple</strong>
+          <table>
+            <tr>
+                <th>#</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+              </tr>
+              <tr>
+                <th>1</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>2</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>3</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+          </table>
+          <strong>Simple Striped</strong>
+          <table class="striped">
+            <tr>
+                <th>#</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+                <th>Heading</th>
+              </tr>
+              <tr>
+                <th>1</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>2</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+              <tr>
+                <th>3</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+      </section>
+      <!-- ./ Tables -->
+
+      <!-- Modal -->
+      <section id="modal">
+        <h2>Modal</h2>
+        <button class="contrast" data-target="modal-example" onclick="toggleModal(event)">
+          Launch demo modal
+        </button>
+      </section>
+      <!-- ./ Modal -->
+
+      <!-- Accordions -->
+      <section id="accordions">
+        <h2>Accordions</h2>
+        <details>
+          <summary>Accordion 1</summary>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque urna diam,
+            tincidunt nec porta sed, auctor id velit. Etiam venenatis nisl ut orci consequat, vitae
+            tempus quam commodo. Nulla non mauris ipsum. Aliquam eu posuere orci. Nulla convallis
+            lectus rutrum quam hendrerit, in facilisis elit sollicitudin. Mauris pulvinar pulvinar
+            mi, dictum tristique elit auctor quis. Maecenas ac ipsum ultrices, porta turpis sit
+            amet, congue turpis.
+          </p>
+        </details>
+        <details open>
+          <summary>Accordion 2</summary>
+          <ul>
+            <li>Vestibulum id elit quis massa interdum sodales.</li>
+            <li>Nunc quis eros vel odio pretium tincidunt nec quis neque.</li>
+            <li>Quisque sed eros non eros ornare elementum.</li>
+            <li>Cras sed libero aliquet, porta dolor quis, dapibus ipsum.</li>
+          </ul>
+        </details>
+      </section>
+      <!-- ./ Accordions -->
+
+      <!-- Article-->
+      <article id="article">
+        <h2>Article</h2>
+        <p>
+          Nullam dui arcu, malesuada et sodales eu, efficitur vitae dolor. Sed ultricies dolor non
+          ante vulputate hendrerit. Vivamus sit amet suscipit sapien. Nulla iaculis eros a elit
+          pharetra egestas. Nunc placerat facilisis cursus. Sed vestibulum metus eget dolor pharetra
+          rutrum.
+        </p>
         <footer>
-            <hr>
-            <p><small>&copy; 2025 Neutrino CSS Framework. Built with modern web standards.</small></p>
+          <small>Duis nec elit placerat, suscipit nibh quis, finibus neque.</small>
         </footer>
-    </div>
-</body>
+      </article>
+      <!-- ./ Article-->
+
+      <!-- Group -->
+      <section id="group">
+        <h2>Group</h2>
+        <form>
+          <fieldset class="group">
+            <input name="email" type="email" placeholder="Enter your email" autocomplete="email">
+            <input type="submit" value="Subscribe">
+          </fieldset><fieldset class="group">
+            <select>
+              <option>Test</option>
+            </select>
+            <input type="submit" value="Subscribe">
+          </fieldset>
+          <fieldset class="search">
+            <input name="email" type="email" placeholder="Enter your email" autocomplete="email">
+            <input type="submit" value="Subscribe">
+          </fieldset>
+          <fieldset class="search">
+            <input name="email" type="search" placeholder="Enter your email" autocomplete="email">
+            <input type="submit" value="Subscribe">
+          </fieldset>
+        </form>
+      </section>
+      <!-- ./ Group -->
+
+      <!-- Progress -->
+      <section id="progress">
+        <h2>Progress bar</h2>
+        <progress id="progress-1" value="25" max="100"></progress>
+        <progress id="progress-2"></progress>
+      </section>
+      <!-- ./ Progress -->
+
+      <!-- Loading -->
+      <section id="loading">
+        <h2>Loading</h2>
+        <article aria-busy="true"></article>
+        <button aria-busy="true">Please wait…</button>
+      </section>
+      <!-- ./ Loading -->
+    </main>
+    <!-- ./ Main -->
+
+    <!-- Footer -->
+    <footer class="container">
+      <small
+        >Built with <a href="https://picocss.com">Pico</a> •
+        <a href="https://github.com/picocss/examples/blob/master/v2-html/index.html"
+          >Source code</a
+        ></small
+      >
+    </footer>
+    <!-- ./ Footer -->
+
+  </body>
 </html>

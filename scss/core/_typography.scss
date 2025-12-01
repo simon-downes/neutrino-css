@@ -1,0 +1,262 @@
+
+// Add the correct font weight in Chrome, Edge, and Safari
+b,
+strong {
+  font-weight: bolder;
+}
+
+// Prevent `sub` and `sup` elements from affecting the line height in all browsers
+sub,
+sup {
+  position: relative;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+
+// vertical spacing for blocks
+address,
+blockquote,
+dl,
+p,
+pre,
+nav,
+figure,
+table {
+  margin-top: 0;
+  margin-bottom: var(--nv-spacing-vertical);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: var(--nv-spacing-vertical);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+// Margin-top for headings after a block
+
+:where(article, address, blockquote, dl, figure, form, ol, p, pre, table, ul) {
+  ~ :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: var(--nv-spacing-vertical);
+  }
+}
+
+p {
+  margin-bottom: var(--nv-spacing-vertical);
+}
+
+hgroup {
+  margin-bottom: var(--nv-spacing-vertical);
+
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  > *:not(:first-child):last-child {
+    color: var(--nv-muted-color);
+    font-weight: unset;
+    font-size: 1rem;
+  }
+}
+
+:where(ol, ul) {
+  li {
+    margin-bottom: calc(var(--nv-spacing-vertical) * 0.25);
+  }
+}
+
+dl {
+  display: grid;
+  gap: calc(var(--nv-spacing-vertical) * 0.25) var(--nv-spacing-horizontal);
+  grid-template-columns: max-content;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0;
+  grid-column-start: 2;
+}
+
+// Margin-top for nested lists
+// 1. Remove the margin on nested lists in Chrome, Edge, IE, and Safari
+:where(dl, ol, ul) :where(dl, ol, ul) {
+  margin: 0; // 1
+}
+:where(ol, ul) :where(ol, ul) {
+  margin-top: calc(var(--nv-spacing-vertical) * 0.25) !important;
+}
+
+ul li {
+  list-style: disc;
+}
+
+mark {
+  padding: 0.125rem 0.25rem;
+  background-color: var(--nv-mark-background-color);
+  // color: var(--nv-mark-color);
+  vertical-align: baseline;
+}
+
+blockquote {
+  display: block;
+  margin: var(--nv-spacing-vertical) 0;
+  padding: var(--nv-spacing);
+  border-right: none;
+  border-left: 0.25rem solid var(--nv-primary);
+  // border-inline-start: 0.25rem solid var(--nv-blockquote-border-color);
+  // border-inline-end: none;
+
+  cite, footer {
+    display: block;
+    margin-top: calc(var(--nv-spacing-vertical) * 0.5);
+    color: var(--nv-muted-color);
+  }
+}
+
+cite {
+  color: var(--nv-muted-color);
+}
+
+// 1. Remove underline decoration in Chrome, Edge, IE, Opera, and Safari
+abbr[title] {
+  border-bottom: 1px dotted;
+  text-decoration: none; // 1
+  cursor: help;
+}
+
+ins {
+  color: var(--nv-ins-color);
+  text-decoration: none;
+}
+
+del {
+  color: var(--nv-del-color);
+}
+
+// 1. Correct the inheritance of border color in Firefox
+// 2. Add the correct box sizing in Firefox
+hr {
+  height: 0; // 2
+  margin: var(--nv-spacing-vertical) 0;
+  border: 0;
+  border-top: 1px solid var(--nv-muted-border-color);
+  color: inherit; // 1
+}
+
+// selection
+::selection {
+  background-color: var(--nv-text-selection-color);
+}
+
+// -----------------------------------------------------------------------------
+// Code
+// -----------------------------------------------------------------------------
+
+pre code,
+pre samp {
+  font-size: inherit;
+  font-family: inherit;
+}
+
+// Prevent overflow of the container in all browsers (opinionated)
+pre {
+  -ms-overflow-style: scrollbar;
+  overflow: auto;
+}
+
+// 1. Correct the inheritance and scaling of font size in all browsers
+// 2. Correct the odd `em` font sizing in all browsers
+pre,
+code,
+kbd,
+var,
+samp {
+  font-family: var(--nv-font-code); // 1
+  font-size: 0.875em; // 2
+  border-radius: var(--nv-border-radius);
+  background: var(--nv-code-background-color);
+  color: var(--nv-code-color);
+  font-weight: var(--nv-font-weight);
+  line-height: initial;
+}
+
+code,
+kbd,
+var,
+samp {
+  display: inline-block;
+  padding: 0.175rem 0.375rem;
+}
+
+pre {
+  display: block;
+  margin-bottom: var(--nv-spacing);
+  overflow-x: auto;
+  padding: 0 var(--nv-spacing);
+
+  > code,
+  > samp {
+    display: block;
+    padding: var(--nv-spacing) 0;
+    background: none;
+    line-height: var(--nv-line-height);
+  }
+}
+
+// kbd
+kbd {
+  background-color: var(--nv-kbd-background-color);
+  color: var(--nv-kbd-color);
+  vertical-align: baseline;
+}
+
+// -----------------------------------------------------------------------------
+// Links
+// -----------------------------------------------------------------------------
+
+:where(a:not([role="button"], .button)), [role="link"] {
+  color: var(--nv-primary);
+  text-decoration: underline;
+
+  transition:
+    color var(--nv-transition),
+    text-decoration var(--nv-transition),
+    text-decoration-style var(--nv-transition)
+    ;
+
+  &:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus) {
+    color: var(--nv-primary-hover);
+    text-decoration: underline double;
+  }
+
+  // Secondary
+  &.secondary {
+    color: var(--nv-secondary);
+
+    &:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus) {
+      color: var(--nv-secondary-hover);
+    }
+  }
+
+}

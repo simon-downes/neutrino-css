@@ -1,0 +1,108 @@
+
+nav,
+nav ul {
+  display: flex;
+}
+
+nav {
+  justify-content: space-between;
+  overflow: visible;
+
+  ol,
+  ul {
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
+
+    &:first-of-type {
+      margin-left: calc(var(--nv-padding-horizontal) * -1);
+    }
+    &:last-of-type {
+      margin-right: calc(var(--nv-padding-horizontal) * -1);
+    }
+  }
+
+  li {
+    display: inline-block;
+    margin: 0;
+    padding: var(--nv-padding-vertical) var(--nv-padding-horizontal);
+    // border: 1px solid var(--nv-border-color);
+    list-style-type: none;
+
+    :where(a, [role="link"]) {
+      display: inline-block;
+      margin: calc(var(--nv-padding-vertical) * -1) calc(var(--nv-padding-horizontal) * -1);
+      padding: var(--nv-padding-vertical) var(--nv-padding-horizontal);
+      border-radius: var(--nv-border-radius);
+
+      &:not(:hover) {
+        text-decoration: none;
+      }
+    }
+
+    // minimal support for buttons and forms elements
+    button,
+    [role="button"],
+    [type="button"],
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+    select {
+      height: auto;
+      margin-right: inherit;
+      margin-bottom: 0;
+      margin-left: inherit;
+      padding: calc(
+          var(--nv-padding-vertical) -
+            (var(--nv-border-width) * 2)
+        )
+        var(--nv-padding-horizontal);
+    }
+  }
+
+  // breadcrumb
+  &.breadcrumbs {
+
+    & ul li {
+
+      a {
+        display: inline;
+      }
+
+      &:not(:last-child) {
+        padding-right: 0;
+        &::after {
+          display: inline-block;
+          margin: 0 0 0 var(--nv-padding-horizontal);
+          content: var(--nv-nav-breadcrumb-divider);
+          color: var(--nv-muted-color);
+          white-space: nowrap;
+        }
+      }
+    }
+
+  }
+}
+
+// vertical nav
+aside {
+  nav,
+  ol,
+  ul,
+  li {
+    display: block;
+  }
+
+  li {
+    padding: calc(var(--nv-padding-vertical) * 0.5) var(--nv-padding-horizontal);
+
+    a {
+      display: block;
+    }
+
+    // minimal support for links as buttons
+    [role="button"] {
+      margin: inherit;
+    }
+  }
+}

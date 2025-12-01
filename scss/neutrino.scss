@@ -1,9 +1,14 @@
 
-@import "variables";
+@use "variables";
 
-@import "theme";
+@use "core/layout";
+@use "core/typography";
+@use "core/embedded";
+@use "core/tables";
+@use "core/buttons";
+@use "core/forms";
+@use "core/helpers";
 
-@import "core/layout";
-@import "core/typography";
-@import "core/tables";
-@import "core/forms";
+@use "components/nav";
+@use "components/progress";
+@use "components/group";

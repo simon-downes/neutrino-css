@@ -1,0 +1,37 @@
+
+// 1. Collapse border spacing in all browsers (opinionated)
+// 2. Remove text indentation from table contents in Chrome, Edge, and Safari
+:where(table) {
+  border-collapse: collapse; // 1
+  border-spacing: 0;
+  text-indent: 0; // 2
+  width: 100%;
+
+  thead {
+    background-color: var(--nv-table-background-color);
+    border-bottom: 2px solid var(--nv-border-color);
+  }
+
+  tfoot {
+    border-top: 2px solid var(--nv-border-color);
+  }
+
+  th {
+    font-weight: bold;
+  }
+
+  th,
+  td {
+    padding: var(--nv-padding-vertical) var(--nv-padding-horizontal);
+    border-bottom: 1px solid var(--nv-border-color);
+    text-align: left;
+    text-align: start;
+  }
+
+  &.striped {
+    tr:nth-child(even) th,
+    tr:nth-child(even) td {
+      background-color: var(--nv-table-background-color);
+    }
+  }
+}
