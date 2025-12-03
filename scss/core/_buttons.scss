@@ -37,7 +37,7 @@ button,
   margin-bottom: var(--nv-spacing-vertical);
 
   color: var(--text-color);
-  background: #e9e9ed;
+  background: var(--nv-grey);
 
   font-size: 1rem;
   text-decoration: none;
@@ -51,16 +51,26 @@ button,
 
 
   &:is(:hover, :active, :focus) {
-    background-color: #d1d1d7;
-    border-color:  #d1d1d7;
+    background-color: var(--nv-grey-hover);
+    border-color:  var(--nv-grey-hover);
   }
 
   &:is(:focus) {
-    outline: 2px solid var(--nv-primary-highlight);
+    outline: 2px solid var(--nv-outline-color);
   }
 
 }
 
+:is(button, .button, [type="button"], [role="button"]).outline {
+
+  background-color: #fff;
+  color: var(--nv-text-color);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-grey-hover);
+  }
+
+}
 
 [type="submit"],
 :is(button, .button, [type="button"], [role="button"]).primary {
@@ -82,8 +92,8 @@ button,
   color: var(--nv-primary);
 
   &:is(:hover, :active, :focus) {
-    background-color: var(--nv-primary-focus);
-    color: var(--nv-primary-hover);
+    background-color: var(--nv-primary-hover);
+    color: var(--nv-primary-inverse);
   }
 
 }
@@ -109,8 +119,8 @@ button,
   color: var(--nv-secondary);
 
   &:is(:hover, :active, :focus) {
-    background-color: var(--nv-secondary-focus);
-    color: var(--nv-secondary-hover);
+    background-color: var(--nv-secondary-hover);
+    color: var(--nv-secondary-inverse);
   }
 
 }

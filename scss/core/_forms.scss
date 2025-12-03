@@ -190,7 +190,7 @@ select {
   padding: calc(var(--nv-spacing-vertical) * 0.5) calc(var(--nv-spacing-horizontal) * 0.5);
 
       &:checked {
-        background: var(--nv-primary-focus);
+        background: var(--nv-primary-subtle);
       }
     }
   }
@@ -200,7 +200,7 @@ select {
 :where(input:not([type="range"]),
 select,
 textarea):focus {
-  outline: 2px solid var(--nv-primary-highlight);
+  outline: 2px solid var(--nv-outline-color);
 }
 
 // disabled

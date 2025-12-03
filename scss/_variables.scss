@@ -46,34 +46,52 @@
 }
 
 
+// Base colors
+$primary-base: $azure;
+$secondary-base: $slate-550;
+$grey-base: #d0d0d0;
+$grey-base: #e0e0e0;
+
 // variables that focus on colors, borders and box shadows
 :root {
 
   --nv-background-color: #fff;
   --nv-text-color: #{$grey-900};
-  --nv-muted-color: #{$slate-600};
+  --nv-muted-color: #{color.scale($grey-base, $lightness: -40%)};
 
-  --nv-primary: #{$azure};
-  --nv-primary-hover: #{$azure-700};
-  --nv-primary-focus: #{rgba($azure-600, 0.125)};
-  --nv-primary-highlight: #{rgba($azure-400, 0.25)};
+  // --nv-secondary-focus:  #{rgba($slate-550, 0.25)};
+  // --nv-primary-focus: #{rgba($azure-600, 0.125)};
+
+
+  --nv-primary: #{$primary-base};
+  --nv-primary-hover: #{color.scale($primary-base, $lightness: -25%)};
+  --nv-primary-subtle: #{color.mix($primary-base, #fff, 10%)};
   --nv-primary-inverse: #fff;
 
-  --nv-secondary: #{$slate-550};;
-  --nv-secondary-hover: #{$slate-700};
-  --nv-secondary-focus:  #{rgba($slate-550, 0.25)};
+  --nv-secondary: #{$secondary-base};
+  --nv-secondary-hover: #{color.scale($secondary-base, $lightness: -25%)};
+  --nv-secondary-subtle: #{color.mix($secondary-base, #fff, 10%)};
   --nv-secondary-inverse: #fff;
 
-  --nv-border-color: #{$slate-200};
-  --nv-muted-border-color: #{color.mix($slate-100, $slate-50)};
+  --nv-grey: #{$grey-base};
+  --nv-grey-hover: #{color.scale($grey-base, $lightness: -25%)};
+  --nv-grey-subtle: #{color.mix($grey-base, #fff, 10%)};
+  --nv-grey-inverse: #000;
 
-  --nv-table-background-color: #{rgba($zinc-500, 0.1)};
-  --nv-form-background-color: #{rgba($slate-400, 0.05)};
+  --nv-border-color: #{color.scale($grey-base, $lightness: 10%)};
+  --nv-muted-border-color: #{color.scale($grey-base, $lightness: 20%)};
 
-  --nv-text-selection-color: var(--nv-primary-highlight);
+  --nv-table-background-color: #{color.scale($grey-base, $lightness: 30%, $alpha: -50%)};
+  --nv-form-background-color: #{color.scale($grey-base, $lightness: 35%, $alpha: -70%)};
+
+  --nv-text-selection-color: var(--nv-primary-subtle);
+  --nv-outline-color: #{rgba($azure-400, 0.25)};
+
+  // --nv-primary-focus: #{rgba($azure-600, 0.125)};
+  // --nv-primary-highlight: #{rgba($azure-400, 0.25)};
 
   --nv-mark-background-color: #fde7c0;
-  --nv-mark-color: #{$zinc-950};
+  --nv-mark-color: #000;
 
   --nv-ins-color: #{$green-600};
   --nv-del-color: #{$red-600};
@@ -83,9 +101,5 @@
 
   --nv-code-background-color: #eed;
   --nv-code-color: var(--nv-muted-color);
-  // --nv-code-tag-color: #{hsl(330, 40%, 50%)};
-  // --nv-code-property-color: #{hsl(185, 40%, 40%)};
-  // --nv-code-value-color: #{hsl(40, 20%, 50%)};
-  // --nv-code-comment-color: #{$grey-300};
 
 }

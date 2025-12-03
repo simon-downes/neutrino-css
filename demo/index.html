@@ -8,6 +8,7 @@
     <meta name="description" content="A pure HTML example, without dependencies.">
 
     <link rel="stylesheet" href="css/neutrino.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
 
   <body>
@@ -254,6 +255,11 @@ Missing some lines.
           <button class="primary">Primary</button>
           <button class="secondary">Secondary</button>
           <button>Default</button>
+        </div>
+        <div class="grid">
+          <button class="primary rounded">Primary Rounded</button>
+          <button class="secondary rounded">Secondary Rounded</button>
+          <button class="rounded">Default Rounded</button>
         </div>
         <div class="grid">
           <button class="outline primary">Primary outline</button>
@@ -685,20 +691,35 @@ Missing some lines.
             <button class="default">Default</button>
           </fieldset>
           <fieldset class="group">
+            <label for="email-group">
+            <i class="fa-regular fa-envelope"></i> Email</label>
+
+            <input id="email-group" name="email-group" type="email" placeholder="Enter your email" autocomplete="email">
+            <button class="primary">Submit This</button>
+
+          </fieldset>
+          <fieldset class="group">
+            <span>
+            <i class="fa-regular fa-envelope"></i></span>
             <input name="email" type="email" placeholder="Enter your email" autocomplete="email">
-            <input type="submit" value="Subscribe">
+            <span>
+            <i class="primary fa-solid fa-circle-check"></i></span>
+          </fieldset>
+          <fieldset class="group">
+            <input name="email" type="email" placeholder="Enter your email" autocomplete="email">
+            <input type="submit" value="Subscribe Me">
           </fieldset>
           <fieldset class="group">
             <select>
               <option>Test</option>
             </select>
-            <input type="submit" value="Subscribe">
+            <button class="primary">Submit This</button>
           </fieldset>
-          <fieldset class="search">
+          <fieldset class="group rounded">
             <input name="email" type="email" placeholder="Enter your email" autocomplete="email">
             <input type="submit" value="Subscribe">
           </fieldset>
-          <fieldset class="search">
+          <fieldset class="group rounded">
             <input name="email" type="search" placeholder="Enter your email" autocomplete="email">
             <input type="submit" value="Subscribe">
           </fieldset>

@@ -3,7 +3,7 @@
   * Group ([role="group"], [role="search"])
   */
 
-.search, .group {
+.group {
   display: inline-flex;
   position: relative;
   width: 100%;
@@ -11,13 +11,43 @@
   border-radius: var(--nv-border-radius);
   vertical-align: middle;
 
+  &.rounded {
+    border-radius: 5rem;
+
+    > * {
+      &:first-child {
+        border-top-left-radius: 5rem;
+        border-bottom-left-radius: 5rem;
+      }
+
+      &:last-child {
+        border-top-right-radius: 5rem;
+        border-bottom-right-radius: 5rem;
+      }
+    }
+  }
+
   &:focus-within {
-     outline: 2px solid var(--nv-primary-highlight);
+     outline: 2px solid var(--nv-outline-color);
+  }
+
+  > span, label {
+    padding: 0 var(--nv-padding-horizontal);
+    background-color: var(--nv-form-background-color);
+    border: 1px solid var(--nv-border-color);
+    line-height: 2.5rem;
+    color: var(--nv-muted-color);
+    width: auto;
+    border-radius: var(--nv-border-radius);
+    white-space: nowrap;
+  }
+
+  > button {
+    white-space: nowrap;
   }
 
   > *,
-  input:not([type="checkbox"], [type="radio"]),
-  select {
+  input:not([type="checkbox"], [type="radio"]) {
     position: relative;
     flex: 1 1 auto;
     margin-bottom: 0;
@@ -69,20 +99,4 @@
         outline: none;
       }
     }
-}
-
-.search {
-  border-radius: 5rem;
-
-  > * {
-    &:first-child {
-      border-top-left-radius: 5rem;
-      border-bottom-left-radius: 5rem;
-    }
-
-    &:last-child {
-      border-top-right-radius: 5rem;
-      border-bottom-right-radius: 5rem;
-    }
-  }
 }
