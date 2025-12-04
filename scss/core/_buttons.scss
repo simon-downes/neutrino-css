@@ -125,6 +125,131 @@ button,
 
 }
 
+:is(button, .button, [type="button"], [role="button"]).success {
+
+  background-color: var(--nv-success);
+  border-color: var(--nv-success);
+  color: var(--nv-success-inverse);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-success-hover);
+    border-color: var(--nv-success-hover);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).success.outline {
+
+  background-color: var(--nv-success-inverse);
+  color: var(--nv-success);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-success-hover);
+    color: var(--nv-success-inverse);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).warning {
+
+  background-color: var(--nv-warning);
+  border-color: var(--nv-warning);
+  color: var(--nv-warning-inverse);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-warning-hover);
+    border-color: var(--nv-warning-hover);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).warning.outline {
+
+  background-color: var(--nv-warning-inverse);
+  color: var(--nv-warning);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-warning-hover);
+    color: var(--nv-warning-inverse);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).danger {
+
+  background-color: var(--nv-danger);
+  border-color: var(--nv-danger);
+  color: var(--nv-danger-inverse);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-danger-hover);
+    border-color: var(--nv-danger-hover);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).danger.outline {
+
+  background-color: var(--nv-danger-inverse);
+  color: var(--nv-danger);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-danger-hover);
+    color: var(--nv-danger-inverse);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).info {
+
+  background-color: var(--nv-info);
+  border-color: var(--nv-info);
+  color: var(--nv-info-inverse);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-info-hover);
+    border-color: var(--nv-info-hover);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).info.outline {
+
+  background-color: var(--nv-info-inverse);
+  color: var(--nv-info);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-info-hover);
+    color: var(--nv-info-inverse);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).important {
+
+  background-color: var(--nv-important);
+  border-color: var(--nv-important);
+  color: var(--nv-important-inverse);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-important-hover);
+    border-color: var(--nv-important-hover);
+  }
+
+}
+
+:is(button, .button, [type="button"], [role="button"]).important.outline {
+
+  background-color: var(--nv-important-inverse);
+  color: var(--nv-important);
+
+  &:is(:hover, :active, :focus) {
+    background-color: var(--nv-important-hover);
+    color: var(--nv-important-inverse);
+  }
+
+}
+
 // disabled buttons
 :where(button, .button, [type="submit"], [type="reset"], [type="button"], [role="button"])[disabled],
 :where(fieldset[disabled]) :is(button, [type="submit"], [type="button"], [type="reset"], [role="button"]) {

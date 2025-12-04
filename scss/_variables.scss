@@ -45,12 +45,15 @@
 
 }
 
-
-// Base colors
+// base colors
 $primary-base: $azure;
 $secondary-base: $slate-550;
-$grey-base: #d0d0d0;
 $grey-base: #e0e0e0;
+$success-base: $green-550;
+$warning-base: $amber-400;
+$danger-base: $red-550;
+$info-base: $blue-550;
+$important-base: $violet-500;
 
 // variables that focus on colors, borders and box shadows
 :root {
@@ -59,24 +62,45 @@ $grey-base: #e0e0e0;
   --nv-text-color: #{$grey-900};
   --nv-muted-color: #{color.scale($grey-base, $lightness: -40%)};
 
-  // --nv-secondary-focus:  #{rgba($slate-550, 0.25)};
-  // --nv-primary-focus: #{rgba($azure-600, 0.125)};
-
-
   --nv-primary: #{$primary-base};
   --nv-primary-hover: #{color.scale($primary-base, $lightness: -25%)};
-  --nv-primary-subtle: #{color.mix($primary-base, #fff, 10%)};
+  --nv-primary-subtle: #{color.mix($primary-base, #fff, 12%)};
   --nv-primary-inverse: #fff;
 
   --nv-secondary: #{$secondary-base};
   --nv-secondary-hover: #{color.scale($secondary-base, $lightness: -25%)};
-  --nv-secondary-subtle: #{color.mix($secondary-base, #fff, 10%)};
+  --nv-secondary-subtle: #{color.mix($secondary-base, #fff, 12%)};
   --nv-secondary-inverse: #fff;
 
   --nv-grey: #{$grey-base};
   --nv-grey-hover: #{color.scale($grey-base, $lightness: -25%)};
-  --nv-grey-subtle: #{color.mix($grey-base, #fff, 10%)};
+  --nv-grey-subtle: #{color.mix($grey-base, #fff, 12%)};
   --nv-grey-inverse: #000;
+
+  --nv-success: #{$success-base};
+  --nv-success-hover: #{color.scale($success-base, $lightness: -25%)};
+  --nv-success-subtle: #{color.mix($success-base, #fff, 12%)};
+  --nv-success-inverse: #fff;
+
+  --nv-warning: #{$warning-base};
+  --nv-warning-hover: #{color.scale($warning-base, $lightness: -25%)};
+  --nv-warning-subtle: #{color.mix($warning-base, #fff, 12%)};
+  --nv-warning-inverse: #fff;
+
+  --nv-danger: #{$danger-base};
+  --nv-danger-hover: #{color.scale($danger-base, $lightness: -25%)};
+  --nv-danger-subtle: #{color.mix($danger-base, #fff, 12%)};
+  --nv-danger-inverse: #fff;
+
+  --nv-info: #{$info-base};
+  --nv-info-hover: #{color.scale($info-base, $lightness: -25%)};
+  --nv-info-subtle: #{color.mix($info-base, #fff, 12%)};
+  --nv-info-inverse: #fff;
+
+  --nv-important: #{$important-base};
+  --nv-important-hover: #{color.scale($important-base, $lightness: -25%)};
+  --nv-important-subtle: #{color.mix($important-base, #fff, 12%)};
+  --nv-important-inverse: #fff;
 
   --nv-border-color: #{color.scale($grey-base, $lightness: 10%)};
   --nv-muted-border-color: #{color.scale($grey-base, $lightness: 20%)};
@@ -87,9 +111,6 @@ $grey-base: #e0e0e0;
   --nv-text-selection-color: var(--nv-primary-subtle);
   --nv-outline-color: #{rgba($azure-400, 0.25)};
 
-  // --nv-primary-focus: #{rgba($azure-600, 0.125)};
-  // --nv-primary-highlight: #{rgba($azure-400, 0.25)};
-
   --nv-mark-background-color: #fde7c0;
   --nv-mark-color: #000;
 
@@ -99,7 +120,7 @@ $grey-base: #e0e0e0;
   --nv-kbd-background-color: #{$grey-900};
   --nv-kbd-color: #fff;
 
-  --nv-code-background-color: #eed;
-  --nv-code-color: var(--nv-muted-color);
+  --nv-code-background-color: #F8F8FF;
+  --nv-code-color: var(--nv-secondary);
 
 }

@@ -10,3 +10,36 @@
 .rounded {
     border-radius: 5rem;
 }
+
+small, span, i {
+
+    &.primary {
+        color: var(--nv-primary)
+    }
+
+    &.secondary {
+        color: var(--nv-secondary)
+    }
+
+    &.success {
+        color: var(--nv-success)
+    }
+
+    &.warning {
+        color: var(--nv-warning)
+    }
+
+    &.error,
+    &.danger {
+        color: var(--nv-danger)
+    }
+
+    &.info {
+        color: var(--nv-info)
+    }
+
+    &.important {
+        color: var(--nv-important)
+    }
+
+}

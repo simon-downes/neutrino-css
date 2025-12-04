@@ -245,16 +245,14 @@ label {
     margin-bottom: var(--nv-spacing-vertical);
     color: var(--nv-muted-color);
   }
-  // &[aria-invalid="false"] {
-  //   + small {
-  //     color: var(--nv-ins-color);
-  //   }
-  // }
-  // &[aria-invalid="true"] {
-  //   + small {
-  //     color: var(--nv-del-color);
-  //   }
-  // }
+
+  &.error,
+  &:invalid:user-invalid,
+  &[aria-invalid="true"] {
+    border-color: var(--nv-danger);
+    background-color: var(--nv-danger-subtle);
+  }
+
 }
 
 [type="file"] {

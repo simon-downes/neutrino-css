@@ -215,6 +215,8 @@ pre {
   overflow-x: auto;
   padding: 0 var(--nv-spacing);
 
+  border: 1px solid var(--nv-border-color);
+
   > code,
   > samp {
     display: block;
